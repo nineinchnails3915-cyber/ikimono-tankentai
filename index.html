@@ -93,15 +93,124 @@ html[data-reading="kana"] .daygrid button{font-size:12px}
 .game-award span{font-size:13px;display:block}
 @media(max-width:580px){.game-inner{padding:14px}.game-board{height:292px}.game-location{width:76px;height:78px}.game-cat{font-size:29px}.game-buttons{gap:7px}.game-action{padding:8px 4px;font-size:14px}.game-action span{font-size:11px}.game-meter{padding:9px}.game-meter-text{font-size:12px}.game-leaves{font-size:11px}.game-level-name{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.game-location,.game-cat,.game-track i{transition:none}.game-location.rest::after{animation:none}}
+/* Real-time adventure: tutorial-sized buttons, responsive canvas, independent state. */
+.action-shell{--action-ink:#283f30;border:1px solid #c8d6be;border-radius:23px;overflow:hidden;background:#fdfcf4;box-shadow:0 6px 18px #31572f14;color:var(--action-ink)}
+.action-hud{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px 10px}
+.action-hud h3{line-height:1.5;font-size:21px;margin:2px 0 0}
+.action-stage-label{display:inline-block;font-size:12px;font-weight:800;color:#526b47;background:#e2edd9;border-radius:6px;padding:3px 8px;letter-spacing:.04em}
+.action-mini{border:1px solid #d4dfc9;background:#f0f5e9;min-height:44px;padding:7px 12px;border-radius:12px;color:#31482f;font-weight:800;font-size:13px;white-space:nowrap}
+.action-mini[aria-pressed=true]{background:#dcebd7;border-color:#8fae7d}
+.action-stats{padding:0 18px 9px;display:grid;grid-template-columns:1.24fr 1fr .8fr;gap:6px}
+.action-stats>div{min-width:0;display:flex;flex-direction:column;align-items:center;border:1px solid #d9e3d1;border-radius:13px;background:#f5f7ee;padding:6px 5px}
+.action-stats span{font-size:12px;font-weight:700;color:#577052;line-height:1.6}
+.action-stats b{font-size:17px;color:#334a34;line-height:1.55;font-variant-numeric:tabular-nums;white-space:nowrap}
+#action-hearts{color:#cf6855;letter-spacing:1px;font-size:17px}
+.action-screen{margin:0 12px;position:relative;border:2px solid #657f53;border-radius:18px;overflow:hidden;background:#7da467;isolation:isolate;aspect-ratio:560/350}
+#action-canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.action-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:11px;background:#253e2e99;z-index:2}
+.action-overlay-body{max-width:320px;width:96%;text-align:center;padding:13px 16px;background:#fdfbefed;border-radius:18px;border:2px solid #cabf8b;box-shadow:0 12px 40px #19312733}
+.action-medal{font-size:28px;line-height:1.3;margin-bottom:2px}
+.action-overlay h3{font-size:20px;margin:0 0 4px;line-height:1.5}
+.action-overlay p{font-size:13px;line-height:1.5;margin:3px 0 10px}
+.action-primary,.action-secondary{min-height:42px;font-weight:800;padding:7px 13px;border:0;border-radius:12px;font-family:inherit;font-size:14px}
+.action-primary{background:#396647;color:#fff}
+.action-secondary{background:#e4eddc;color:#31503b;margin:5px 0 0}
+.action-select{padding:14px 17px 5px}
+.action-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.action-mode-btn{border:1px solid #c6d5ba;border-radius:13px;background:#edf3e6;min-height:45px;font-size:15px;color:#315139;font-weight:800}
+.action-mode-btn[aria-pressed=true]{background:#355d41;color:#fff;border-color:#355d41}
+.action-stage-list{display:grid;gap:8px}
+.action-level{width:100%;border:1px solid #d4dfc8;background:#f5f8eb;border-radius:14px;min-height:58px;padding:9px 12px;display:flex;align-items:center;text-align:left;gap:10px;color:#314a30}
+.action-level:disabled{opacity:.62;background:#eeeee8;cursor:default}
+.action-level-symbol{font-size:27px;line-height:1.2}
+.action-level-name{font-size:17px;font-weight:800;flex:1;min-width:0;line-height:1.5}
+.action-level-name small{display:block;font-size:12px;line-height:1.5;color:#65725b;font-weight:500}
+.action-level-arrow{font-size:16px;flex-shrink:0}
+.action-play{padding:11px 16px 0}
+.action-instruction{padding:10px 12px;min-height:54px;background:#edf4e7;border-radius:12px;font-size:15px;font-weight:700;margin:0 0 10px;line-height:1.65}
+.action-touch-ui{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.action-dpad{display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,51px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.action-arrow{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1;font-size:25px;font-weight:900;border:1px solid #819d70;box-shadow:0 3px 0 #7c9a68;color:#31543c;background:#e2edda;border-radius:13px;padding:3px}
+.action-arrow small{font-size:10px;line-height:1.15;font-weight:700}
+.action-arrow.held{background:#477851;color:#fff;transform:translateY(2px);box-shadow:0 1px 0 #3c6844}
+.action-arrow.up{grid-area:1/2}.action-arrow.left{grid-area:2/1}.action-arrow.right{grid-area:2/3}.action-arrow.down{grid-area:3/2}
+.action-dpad-center{grid-area:2/2;display:grid;place-items:center;font-size:25px;color:#46613c}
+.action-right{display:flex;flex-direction:column;gap:8px;min-width:108px;max-width:151px;width:100%}
+.action-command{background:#eaca79;color:#43371f;border:1px solid #c29d49;font-size:24px;font-weight:800;border-radius:15px;min-height:74px;padding:7px}
+.action-command span{display:block;font-size:14px;line-height:1.4}
+.action-command:disabled{background:#eeeade;color:#7f7963;opacity:.7}
+.action-command.ready{box-shadow:0 0 0 4px #efd38780}
+.action-pause,.action-menu{min-height:42px;border:1px solid #cbdabf;border-radius:11px;color:#34503b;background:#f1f5e9;font-size:13px;font-weight:800}
+.action-menu{background:#fffdf6}
+.action-tip{font-size:13px;padding:7px 10px;margin:12px 0 6px;line-height:1.6;border-radius:10px;color:#74572e;background:#f9efcf}
+.action-caption{color:#61725a;font-size:12px;padding:9px 17px 14px;margin:0}
+.action-award{display:flex;align-items:center;gap:13px;border:1px solid #d9e3d1;background:#f6f8ed;border-radius:16px;padding:13px;margin:12px 0 0}
+.action-award.won{border-color:#d3ad62;background:#fff0c9}
+.action-award-icon{font-size:35px}.action-award b,.action-award span{display:block}.action-award span{font-size:13px}
+@media(max-width:580px){.action-hud{padding:13px 12px 9px;gap:5px}.action-hud h3{font-size:18px}.action-stats{padding:0 12px 8px}.action-stats b{font-size:15px}#action-hearts{font-size:15px}.action-screen{margin:0 8px}.action-select,.action-play{padding-left:12px;padding-right:12px}.action-dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,48px)}.action-right{min-width:90px;max-width:125px}.action-touch-ui{gap:7px}.action-overlay-body{padding:9px 11px}.action-overlay h3{font-size:17px}.action-overlay p{font-size:12px;margin-bottom:5px}.action-medal{font-size:23px}.action-primary,.action-secondary{min-height:36px;font-size:12px;padding:5px 8px}}
 </style></head><body><header><nav><a href="#top">🌿 いきもの探検隊</a><a class="small" href="#collection">ずかんを見る</a></nav></header><main id="top"><section class="reading-panel" aria-label="文字の読み方の設定"><span class="reading-label">もじの ひょうじ</span><div class="reading-switch" role="group" aria-label="もじのひょうじ"><button type="button" data-reading-choice="ruby" aria-pressed="true">ふりがな</button><button type="button" data-reading-choice="kana" aria-pressed="false">ひらがな</button><button type="button" data-reading-choice="kanji" aria-pressed="false">漢字</button></div></section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="sloth"><path d="M-30 6Q-58-24-45-54Q-38-64-31-54L-34-36Q-35-19-15-7M22 7Q52-17 42-48Q38-60 31-52L31-32Q36-16 12-4" fill="none" stroke="#8e7966" stroke-width="19" stroke-linecap="round"/><path d="M-43-58l-3-8m9 8-2-9m64 15 0-8m5 9 3-9" stroke="#eee0ca" stroke-width="3" stroke-linecap="round"/><ellipse cx="5" cy="16" rx="45" ry="30" fill="#9c8873"/><path d="M-5 31q20 15 43-3" fill="none" stroke="#b3a18a" stroke-width="9" stroke-linecap="round"/><circle cx="-28" cy="10" r="29" fill="#a8957d"/><ellipse cx="-30" cy="12" rx="24" ry="21" fill="#eee2c9"/><ellipse cx="-42" cy="9" rx="9" ry="7" fill="#776454" transform="rotate(-22 -42 9)"/><ellipse cx="-18" cy="9" rx="9" ry="7" fill="#776454" transform="rotate(22 -18 9)"/><circle cx="-40" cy="9" r="3.4" fill="#292b25"/><circle cx="-20" cy="9" r="3.4" fill="#292b25"/><ellipse cx="-30" cy="17" rx="5" ry="3.5" fill="#493e35"/><path d="M-37 22q7 7 14 0" stroke="#493e35" stroke-width="2" fill="none" stroke-linecap="round"/></g></defs></svg>
-<section class="hero"><div class="hero-copy"><div class="kicker">VOL. 001　｜　森のひみつ</div><h1>ナマケモノ</h1><p style="font-size:20px;font-weight:800">のんびりするのも、<br>生きるための作戦！</p><p>森の中で、どんな一日をすごしているのかな？</p><div class="hero-actions"><a class="btn" href="#scenes">探検スタート　→</a><a class="game-link" href="#survival">🎮 ゲームであそぶ</a></div></div><svg viewBox="0 0 420 360" role="img" aria-label="木にぶら下がるナマケモノのイラスト"><rect width="420" height="360" fill="#315b40"/><circle cx="315" cy="90" r="90" fill="#729256" opacity=".45"/><path d="M40 360V0M120 360L99 0M358 360L380 0" stroke="#456e49" stroke-width="27"/><g fill="#719852"><ellipse cx="65" cy="20" rx="72" ry="30"/><ellipse cx="355" cy="23" rx="85" ry="34"/><ellipse cx="340" cy="270" rx="100" ry="23" transform="rotate(-30 340 270)"/><ellipse cx="60" cy="286" rx="82" ry="25" transform="rotate(35 60 286)"/></g><path d="M-20 89Q160 58 450 130" fill="none" stroke="#72523b" stroke-width="25" stroke-linecap="round"/><path d="M-20 82Q160 51 450 123" fill="none" stroke="#9f7955" stroke-width="6"/><use href="#sloth" transform="translate(224 188) scale(1.8)"/><g fill="#c4d59c"><ellipse cx="60" cy="112" rx="25" ry="8" transform="rotate(30 60 112)"/><ellipse cx="369" cy="154" rx="27" ry="8" transform="rotate(-30 369 154)"/></g><text x="250" y="282" font-size="18" fill="#f7e6b8">のんびり〜</text><text x="14" y="342" font-size="11" fill="#dbe9d0">オリジナルイラスト</text></svg></section>
+<section class="hero"><div class="hero-copy"><div class="kicker">VOL. 001　｜　森のひみつ</div><h1>ナマケモノ</h1><p style="font-size:20px;font-weight:800">のんびりするのも、<br>生きるための作戦！</p><p>森の中で、どんな一日をすごしているのかな？</p><div class="hero-actions"><a class="btn" href="#scenes">探検スタート　→</a><a class="game-link" href="#actiongame">🎮 アクションゲーム</a></div></div><svg viewBox="0 0 420 360" role="img" aria-label="木にぶら下がるナマケモノのイラスト"><rect width="420" height="360" fill="#315b40"/><circle cx="315" cy="90" r="90" fill="#729256" opacity=".45"/><path d="M40 360V0M120 360L99 0M358 360L380 0" stroke="#456e49" stroke-width="27"/><g fill="#719852"><ellipse cx="65" cy="20" rx="72" ry="30"/><ellipse cx="355" cy="23" rx="85" ry="34"/><ellipse cx="340" cy="270" rx="100" ry="23" transform="rotate(-30 340 270)"/><ellipse cx="60" cy="286" rx="82" ry="25" transform="rotate(35 60 286)"/></g><path d="M-20 89Q160 58 450 130" fill="none" stroke="#72523b" stroke-width="25" stroke-linecap="round"/><path d="M-20 82Q160 51 450 123" fill="none" stroke="#9f7955" stroke-width="6"/><use href="#sloth" transform="translate(224 188) scale(1.8)"/><g fill="#c4d59c"><ellipse cx="60" cy="112" rx="25" ry="8" transform="rotate(30 60 112)"/><ellipse cx="369" cy="154" rx="27" ry="8" transform="rotate(-30 369 154)"/></g><text x="250" y="282" font-size="18" fill="#f7e6b8">のんびり〜</text><text x="14" y="342" font-size="11" fill="#dbe9d0">オリジナルイラスト</text></svg></section>
 <div class="intro"><div class="stat"><b>🌳 木の上</b><span>おもな すみか</span></div><div class="stat"><b>🍃 はっぱ</b><span>おもな ごはん</span></div><div class="stat"><b>約1週間</b><span>うんちの かんかく</span></div></div>
 <section id="scenes" class="section"><div class="kicker">FIELD NOTES / 01</div><h2>ほんものを見てみよう！</h2><p>動画は、おうちの人といっしょに見よう。</p>
 <article class="scene"><div class="scene-body"><div class="topline"><span class="tag">MISSION 01</span><button class="read" data-say="ミユビナマケモノは、木の上でゆっくりくらしているよ。はっぱから得られるエネルギーを、なるべくむだにしないんだ。">🔊 よみあげ</button></div><h3>どれくらい、のんびり？</h3><p>ミユビナマケモノは、木の上でゆっくりくらしているよ。はっぱから得られるエネルギーを、なるべくむだにしないんだ。</p><div class="mission">🔎 30秒でどれくらい動くかな？ 手と足にも注目！</div><button id="timer" class="btn subbtn" type="button">⏱ 30秒 はかる</button></div><div class="video" data-video="jOs-A904ZaA"><button class="play"><span>▶</span>ほんものの映像を見る</button></div><div class="scene-body source">映像：BBC Earth「Slow Down With Sloths」・<a href="https://www.youtube.com/watch?v=jOs-A904ZaA" target="_blank" rel="noopener noreferrer">元の動画を開く</a></div></article>
 <article class="scene"><div class="scene-body"><span class="tag">MISSION 02</span><h3>木のぼりのひみつ</h3><p>長いツメで木のえだをつかむよ。地面にはジャガーなどの敵もいるから、木の上でくらすことは大切なんだ。</p><div class="mission">🔎 さっきの映像をもう一度見て、どんな順番で手足を動かすか調べよう。</div><a class="btn subbtn" href="#scenes">↑ 森の映像へもどる</a></div></article>
 <article class="scene"><div class="scene-body"><div class="topline"><span class="tag">MISSION 03</span><button class="read" data-say="ナマケモノは、だいたい一週間に一回、うんちをするよ。ミユビナマケモノは、木から地面におりてうんちをするんだ。">🔊 よみあげ</button></div><h3>ついに！ うんちタイム 💩</h3><p>だいたい1週間に1回。ミユビナマケモノは、いつもいる木から地面におりてうんちをするんだ。</p><div class="mission">🔎 おしりをどんなふうに動かすのかな？</div></div><div class="video" data-video="rPJC54o4v9M"><button class="play"><span>▶</span>うんちの映像を見る</button></div><div class="scene-body source">映像：The Sloth Conservation Foundation「Sloth POOP Dance」・<a href="https://www.youtube.com/watch?v=rPJC54o4v9M" target="_blank" rel="noopener noreferrer">元の動画を開く</a>（映像の個体の種類は未確認）</div></article></section>
 <section class="section" id="week"><div class="kicker">PLAY / 02</div><h2>ナマケモノの1週間</h2><div class="panel"><p>「つぎの日」をおして、1週間を体験しよう！</p><div class="forest"><svg viewBox="0 0 360 245" role="img" aria-label="ナマケモノが木の上から地面へ移動するイラスト"><rect width="360" height="245" fill="#e7efdc"/><circle cx="300" cy="36" r="22" fill="#f2d47f"/><g fill="#b9cfa7"><circle cx="36" cy="55" r="40"/><circle cx="115" cy="32" r="42"/><circle cx="316" cy="80" r="43"/></g><path d="M0 215Q150 203 360 218V245H0Z" fill="#8dac76"/><path d="M220 219L210 0H235L240 219Z" fill="#997659"/><path d="M225 65Q135 47 35 67" stroke="#997659" stroke-width="15" fill="none" stroke-linecap="round"/><g fill="#71985e"><ellipse cx="60" cy="48" rx="32" ry="16"/><ellipse cx="126" cy="45" rx="37" ry="15"/></g><g id="walker" transform="translate(139 102) scale(.7)"><use href="#sloth"/></g><g id="poop" class="hidden" fill="#79513a"><ellipse cx="190" cy="224" rx="13" ry="5"/><circle cx="185" cy="221" r="4"/><circle cx="193" cy="220" r="4"/></g></svg></div><div id="days" class="daygrid"></div><div class="daytext" aria-live="polite"><b id="daytitle"></b><div id="daydesc"></div></div><button id="nextday" class="btn" style="width:100%;margin-top:12px">つぎの日へ →</button><p class="source">※ 説明用のイラストです。実際に曜日が決まっているわけではありません。</p></div></section>
+<section class="section" id="actiongame">
+  <h2>ナマケモノの大冒険</h2>
+  <p>ボタンをおして、ナマケモノを動かそう！</p>
+  <div class="action-shell">
+    <div class="action-hud">
+      <div><span class="action-stage-label" id="action-stage-label">ステージ 1</span><h3 id="action-stage-name">はっぱを集めよう！</h3></div>
+      <button class="action-mini" id="action-sound" type="button" aria-pressed="false" aria-label="おとをきりかえる">🔇 おと</button>
+    </div>
+    <div class="action-stats">
+      <div><span>体力</span><b id="action-hearts">♥♥♥♥♥</b></div>
+      <div><span id="action-goal-label">はっぱ</span><b id="action-goal-count">0 / 5</b></div>
+      <div><span>タイム</span><b id="action-time">0:00</b></div>
+    </div>
+    <div class="action-screen">
+      <canvas id="action-canvas" width="560" height="350" role="img" aria-label="ナマケモノの森のアクションゲーム">ナマケモノのゲーム画面</canvas>
+      <div class="action-overlay" id="action-overlay">
+        <div class="action-overlay-body" id="action-overlay-body">
+          <div class="action-medal" id="action-overlay-icon">🦥</div>
+          <h3 id="action-overlay-title">いざ、大冒険へ！</h3>
+          <p id="action-overlay-text">3つのステージに チャレンジしよう。</p>
+          <button class="action-primary" id="action-overlay-main" type="button">ステージをえらぶ</button>
+          <button class="action-secondary hidden" id="action-overlay-menu" type="button">ステージをえらぶ</button>
+        </div>
+      </div>
+    </div>
+    <div class="action-select" id="action-select">
+      <div class="action-mode" role="group" aria-label="むずかしさ"><button id="action-easy" class="action-mode-btn" type="button" aria-pressed="true">🌱 やさしい</button><button id="action-hard" class="action-mode-btn" type="button" aria-pressed="false">🌿 チャレンジ</button></div>
+      <div class="action-stage-list">
+        <button class="action-level" id="action-level-1" type="button"><span class="action-level-symbol">🍃</span><span class="action-level-name">はっぱあつめ<small id="action-level-record-1">あそぶ →</small></span><span class="action-level-arrow" id="action-level-lock-1">▶</span></button>
+        <button class="action-level" id="action-level-2" type="button" disabled><span class="action-level-symbol">💩</span><span class="action-level-name">うんち大作戦<small id="action-level-record-2">ステージ1をクリアすると あそべる</small></span><span class="action-level-arrow" id="action-level-lock-2">🔒</span></button>
+        <button class="action-level" id="action-level-3" type="button" disabled><span class="action-level-symbol">🌊</span><span class="action-level-name">川をわたろう<small id="action-level-record-3">ステージ2をクリアすると あそべる</small></span><span class="action-level-arrow" id="action-level-lock-3">🔒</span></button>
+      </div>
+    </div>
+    <div class="action-play hidden" id="action-play">
+      <p id="action-instruction" class="action-instruction"></p>
+      <div class="action-touch-ui">
+        <div class="action-dpad" aria-label="いどうボタン">
+          <button type="button" data-action-dir="up" class="action-arrow up" aria-label="うえ">⬆ <small id="action-up-label">のぼる</small></button>
+          <button type="button" data-action-dir="left" class="action-arrow left" aria-label="ひだり">⬅</button>
+          <button type="button" data-action-dir="right" class="action-arrow right" aria-label="みぎ">➡</button>
+          <button type="button" data-action-dir="down" class="action-arrow down" aria-label="した">⬇ <small id="action-down-label">おりる</small></button>
+          <div class="action-dpad-center">🦥</div>
+        </div>
+        <div class="action-right">
+          <button type="button" class="action-command hidden" id="action-command">💩<span>うんちする</span></button>
+          <button type="button" class="action-pause" id="action-pause">一時停止</button>
+          <button type="button" class="action-menu" id="action-menu">ステージへ</button>
+        </div>
+      </div>
+      <p class="action-tip" id="action-tip"></p>
+    </div>
+    <p class="action-caption">⭐ 星3つは ノーミスでクリア！ ※ 動きや速さはゲーム用の設定だよ。パソコンでは矢印キーでも動かせるよ。</p>
+  </div>
+</section>
 <section class="section" id="survival">
   <h2>森のサバイバルゲーム</h2>
   <p>ナマケモノになって、7日間を生きぬこう！</p>
@@ -161,9 +270,9 @@ html[data-reading="kana"] .daygrid button{font-size:12px}
 <section class="section"><div class="kicker">DISCOVERY / 03</div><h2>せなかにも小さな生き物が！</h2><div class="panel"><p>ナマケモノの毛には、ガという虫や、藻という小さな生き物がくらしていることがあるよ。</p><div class="cycle"><div><b>🦥</b>ナマケモノ</div><span>→</span><div><b>💩</b>うんち</div><span>→</span><div><b>🦋</b>ガが育つ</div><span>→</span><div><b>🦥</b>毛にもどる</div></div><p>毛にすむガや藻と、うんちの行動には関係があるのかもしれない、と考える研究者もいるよ。</p><div class="mission">💡 どうして地面でうんちをするのか、本当の理由はまだはっきり分かっていないんだ。きみはどう思う？</div></div></section>
 <section class="section"><div class="kicker">BONUS / 04</div><h2>じつは、泳げる！？</h2><article class="scene"><div class="scene-body"><p>こちらは別の種類、ピグミーミユビナマケモノ。水の中ではどんな動きをするのかな？</p></div><div class="video" data-video="qR57BNpxDtU"><button class="play"><span>▶</span>泳ぐ映像を見る</button></div><div class="scene-body source">映像：BBC「Rare Swimming Pygmy Sloth」・<a href="https://www.youtube.com/watch?v=qR57BNpxDtU" target="_blank" rel="noopener noreferrer">元の動画を開く</a></div></article></section>
 <section class="section" id="quiz"><div class="kicker">CHALLENGE / 05</div><h2>ナマケモノ博士クイズ</h2><div class="panel"><div id="quizbody" aria-live="polite"></div></div></section>
-<section class="section" id="collection"><div class="kicker">COLLECTION / 06</div><h2>ぼく・わたしの いきものずかん</h2><p>クイズで全問正解すると、カードがもらえるよ！</p><div class="collection"><div id="card1" class="collect"><span class="symbol">?</span><b>No.001</b><small>みはっけん</small></div><div class="collect"><span class="symbol">?</span><b>No.002</b><small>これから</small></div><div class="collect"><span class="symbol">?</span><b>No.003</b><small>これから</small></div></div><div id="game-award" class="game-award"><div class="game-award-icon" aria-hidden="true">🏅</div><div><b id="game-award-title">森のサバイバルメダル</b><span id="game-award-detail">ゲームをクリアすると もらえるよ！</span></div></div><p id="saveinfo" class="source">カードはこのブラウザに保存します。</p></section>
-<details><summary>おうちの方へ・参考資料</summary><p>小学2年生向けの自主学習用試作版（v0.3）。ふりがな・ひらがな・漢字を選べます。森のサバイバルゲームを追加しました。書籍『生き残るって超大変 めげないいきもの辞典』のナマケモノのページをきっかけに、独自の文章とイラストで制作。主にミユビナマケモノの仲間を扱っています。動画は外部サービスの公式投稿を埋め込むため、広告や関連動画が出ることがあります。動画全編・再生可否は公開前に保護者が確認してください。音声は端末の読み上げ機能を使います。</p><p>参考：<a href="https://www.bbcearth.com/factfiles/animals/mammals/sloth" target="_blank" rel="noopener noreferrer">BBC Earth：Sloth facts</a>／<a href="https://www.slothconservation.org/blog/what-do-sloths-eat-sloth-diet-food-and-digestion" target="_blank" rel="noopener noreferrer">Sloth Conservation Foundation：食事・消化</a>／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3906947/" target="_blank" rel="noopener noreferrer">Pauli et al. (2014)：共生仮説</a>／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9290738/" target="_blank" rel="noopener noreferrer">2021年の総説：仮説の限界</a>。</p><p>本サイトはアカウント登録や個人情報の入力を必要としません。外部動画はボタンを押すまで読み込みません。</p></details>
-<footer>いきもの探検隊 🌿　Vol.001 / v0.3<br>生きるって、おもしろい。<br><a href="#top">いちばん上へ ↑</a></footer></main>
+<section class="section" id="collection"><div class="kicker">COLLECTION / 06</div><h2>ぼく・わたしの いきものずかん</h2><p>クイズで全問正解すると、カードがもらえるよ！</p><div class="collection"><div id="card1" class="collect"><span class="symbol">?</span><b>No.001</b><small>みはっけん</small></div><div class="collect"><span class="symbol">?</span><b>No.002</b><small>これから</small></div><div class="collect"><span class="symbol">?</span><b>No.003</b><small>これから</small></div></div><div id="game-award" class="game-award"><div class="game-award-icon" aria-hidden="true">🏅</div><div><b id="game-award-title">森のサバイバルメダル</b><span id="game-award-detail">ゲームをクリアすると もらえるよ！</span></div></div><div id="action-award" class="action-award"><div class="action-award-icon" aria-hidden="true">🏅</div><div><b id="action-award-title">大冒険メダル</b><span id="action-award-detail">ステージクリア 0 / 3</span></div></div><p id="saveinfo" class="source">カードはこのブラウザに保存します。</p></section>
+<details><summary>おうちの方へ・参考資料</summary><p>小学2年生向けの自主学習用試作版（v0.4）。ふりがな・ひらがな・漢字を選べます。森のサバイバルゲームと、3ステージのアクションゲームを追加しました。書籍『生き残るって超大変 めげないいきもの辞典』のナマケモノのページをきっかけに、独自の文章とイラストで制作。主にミユビナマケモノの仲間を扱っています。動画は外部サービスの公式投稿を埋め込むため、広告や関連動画が出ることがあります。動画全編・再生可否は公開前に保護者が確認してください。音声は端末の読み上げ機能を使います。</p><p>参考：<a href="https://www.bbcearth.com/factfiles/animals/mammals/sloth" target="_blank" rel="noopener noreferrer">BBC Earth：Sloth facts</a>／<a href="https://www.slothconservation.org/blog/what-do-sloths-eat-sloth-diet-food-and-digestion" target="_blank" rel="noopener noreferrer">Sloth Conservation Foundation：食事・消化</a>／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3906947/" target="_blank" rel="noopener noreferrer">Pauli et al. (2014)：共生仮説</a>／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9290738/" target="_blank" rel="noopener noreferrer">2021年の総説：仮説の限界</a>。</p><p>本サイトはアカウント登録や個人情報の入力を必要としません。外部動画はボタンを押すまで読み込みません。</p></details>
+<footer>いきもの探検隊 🌿　Vol.001 / v0.4<br>生きるって、おもしろい。<br><a href="#top">いちばん上へ ↑</a></footer></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -319,8 +428,383 @@ const SlothGame=(()=>{
  render();
 })();
 
+// Original educational game, simulated world coordinates. Not biological measurements.
+const SlothAction=(()=>{
+ const H=350, VIEW=560, ROWS=[82,174,264], WALK_GROUND=278;
+ const Stage=[
+  null,
+  {width:1030,rows:ROWS,trunks:[82,285,500,720,925],start:[70,264],goal:[987,82],leaves:[[145,264],[322,174],[535,82],[755,174],[972,82]]},
+  {width:850,rows:[82,170,WALK_GROUND],trunks:[150,710],start:[150,82],toilet:[505,WALK_GROUND],bushes:[290,505,645]},
+  {width:1160,start:[60,180],goal:[1100,180],leaves:[[280,90],[565,265],[855,105]]}
+ ];
+ const levels={easy:{hp:5,pace:112,climb:100,swim:134,guardSpeed:75},hard:{hp:3,pace:98,climb:84,swim:122,guardSpeed:105}};
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const nearest=(list,n)=>list.reduce((a,b)=>Math.abs(a-n)<Math.abs(b-n)?a:b);
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const mins=dt=>clamp(Number(dt)||0,0,.05);
+ function make(stage,mode='easy'){
+   if(!Stage[stage])stage=1;if(!levels[mode])mode='easy';
+   const d=Stage[stage],l=levels[mode];
+   return {stage,mode,t:0,x:d.start[0],y:d.start[1],hp:l.hp,maxhp:l.hp,status:'ready',leaves:(d.leaves||[]).map(([x,y])=>({x,y,got:false})),hits:0,invul:0,pooped:false,hidden:false,climbing:false,dir:1,moving:false,notice:'',noticeTime:0,stars:0,events:[]};
+ }
+ function emit(s,name){s.events.push(name);if(s.events.length>12)s.events.shift()}
+ function start(s){s.status='playing';s.notice='';return s}
+ function finish(s){
+   s.status='won';s.stars=1+(s.hp>=Math.ceil(s.maxhp/2)?1:0)+(s.hits===0?1:0);emit(s,'win');return s;
+ }
+ function hit(s,fromX,damage=1){
+   if(s.invul>0||s.status!=='playing')return false;
+   s.hp=Math.max(0,s.hp-damage);s.hits++;s.invul=2.1;s.notice='ちょっと ひとやすみ！';s.noticeTime=1.25;emit(s,'hit');
+   if(s.hp===0){s.status='failed';emit(s,'fail')}
+   return true;
+ }
+ function guard(s){
+   const speed=levels[s.mode].guardSpeed, span=400;
+   const u=(s.t*speed+170)%(span*2);
+   return {x:265+(u<=span?u:span*2-u),y:WALK_GROUND+5,dir:u<=span?1:-1};
+ }
+ function gusts(s){
+   if(s.stage!==1)return [];
+   const pace=s.mode==='easy'?.62:.84;
+   return [{x:405+75*Math.sin(s.t*pace+1),y:ROWS[1],r:25},{x:815+72*Math.sin(s.t*pace+.5),y:ROWS[0],r:26}];
+ }
+ function logs(s){
+   if(s.stage!==3)return [];
+   const speed=s.mode==='easy'?.68:1.03;
+   return [240,420,595,795,970].map((x,i)=>({x:x+15*Math.sin(s.t*.6+i),y:175+95*Math.sin(s.t*speed+i*2.3),w:75+(i%2)*15,h:25}));
+ }
+ function collect(s){
+   for(const leaf of s.leaves)if(!leaf.got&&distance({x:s.x,y:s.y},leaf)<31){leaf.got=true;s.hp=Math.min(s.maxhp,s.hp+1);emit(s,'leaf')}
+ }
+ function leafCount(s){return s.leaves.reduce((a,l)=>a+(l.got?1:0),0)}
+ function nearToilet(s){return s.stage===2&&!s.pooped&&Math.abs(s.x-Stage[2].toilet[0])<38&&Math.abs(s.y-WALK_GROUND)<7;}
+ function action(s){
+   if(s.status!=='playing'||!nearToilet(s))return false;
+   s.pooped=true;s.notice='うんちできた！ 木の上へ もどろう！';s.noticeTime=3;emit(s,'poo');return true;
+ }
+ function treeMove(s,input,dt){
+   const d=Stage[s.stage], l=levels[s.mode],row=nearest(d.rows,s.y),trunk=nearest(d.trunks,s.x);
+   const lr=(input.right?1:0)-(input.left?1:0),ud=(input.down?1:0)-(input.up?1:0);
+   const ground=s.stage===2&&Math.abs(s.y-WALK_GROUND)<2;
+   s.moving=false;
+   // A trunk can be reached from either side. Once on it, vertical movement stays attached.
+   if(ud && (s.climbing||Math.abs(s.x-trunk)<33)){
+     const y=clamp(s.y+ud*l.climb*dt,d.rows[0],d.rows[d.rows.length-1]);
+     s.x=trunk;s.moving=Math.abs(s.y-y)>.01;s.y=y;s.climbing=true;
+     const near=nearest(d.rows,s.y);
+     if(Math.abs(s.y-near)<2){s.y=near;s.climbing=false}
+   }else if(lr){
+     // At a branch junction, horizontal input smoothly returns to the nearest branch.
+     const dy=row-s.y;if(Math.abs(dy)>2){s.y+=Math.sign(dy)*Math.min(Math.abs(dy),l.climb*dt);s.moving=true;s.climbing=true}
+     else{s.y=row;s.climbing=false;s.dir=lr;s.x=clamp(s.x+lr*l.pace*(s.invul>1.3?.67:1)*dt,28,d.width-28);s.moving=true}
+   }else{s.climbing=Math.abs(s.y-row)>2;}
+   s.hidden=ground&&Math.abs(s.y-WALK_GROUND)<3&&!s.moving&&d.bushes?.some(x=>Math.abs(x-s.x)<49)||false;
+ }
+ function swimMove(s,input,dt){
+   const l=levels[s.mode], d=Stage[3],lr=(input.right?1:0)-(input.left?1:0),ud=(input.down?1:0)-(input.up?1:0);
+   let dx=lr,dy=ud;const norm=Math.hypot(dx,dy)||1;dx/=norm;dy/=norm;
+   s.moving=!!(lr||ud);if(lr)s.dir=lr;
+   s.x=clamp(s.x+(dx*l.swim-(s.x>110&&s.x<1060?15:0))*dt,30,d.width-35);s.y=clamp(s.y+dy*l.swim*dt,42,H-42);
+ }
+ function step(s,input={},delta=0){
+   if(s.status!=='playing')return s;
+   const dt=mins(delta);if(!dt)return s;
+   s.t+=dt;s.invul=Math.max(0,s.invul-dt);s.noticeTime=Math.max(0,s.noticeTime-dt);
+   if(s.stage===3)swimMove(s,input,dt);else treeMove(s,input,dt);
+   if(s.stage===1){
+     collect(s);
+     for(const g of gusts(s))if(Math.abs(s.x-g.x)<27&&Math.abs(s.y-g.y)<24&&s.moving)hit(s,g.x);
+     if(leafCount(s)===s.leaves.length&&Math.abs(s.x-Stage[1].goal[0])<33&&Math.abs(s.y-ROWS[0])<6&&s.status==='playing')finish(s);
+   } else if(s.stage===2){
+     const g=guard(s);
+     if(Math.abs(s.y-WALK_GROUND)<10&&Math.abs(s.x-g.x)<39&&!s.hidden)hit(s,g.x);
+     if(s.pooped&&Math.abs(s.y-Stage[2].rows[0])<5&&Stage[2].trunks.some(x=>Math.abs(s.x-x)<34)&&s.status==='playing')finish(s);
+   }else{
+     collect(s);
+     for(const log of logs(s))if(Math.abs(s.x-log.x)<log.w/2+13&&Math.abs(s.y-log.y)<log.h/2+12)hit(s,log.x);
+     if(s.x>=Stage[3].goal[0]&&s.status==='playing')finish(s);
+   }
+   return s;
+ }
+ return {H,VIEW,Stage,levels,make,start,step,action,guard,gusts,logs,nearToilet,leafCount,clamp};
+})();
+
+// Canvas illustration and camera; original vector-like artwork, no remote assets.
+const ActionArt=(()=>{
+ const {VIEW:W,H,Stage,clamp}=SlothAction;
+ const TAU=Math.PI*2;
+ function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function rect(c,x,y,w,h,r,color){c.fillStyle=color;rr(c,x,y,w,h,r);c.fill()}
+ function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ function oval(c,x,y,rx,ry,color,rot=0){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,TAU);c.fill()}
+ function line(c,points,color,width=2){c.strokeStyle=color;c.lineCap='round';c.lineJoin='round';c.lineWidth=width;c.beginPath();c.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))c.lineTo(...p);c.stroke()}
+ function leaf(c,x,y,scale=1,color='#8ab465',angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);c.fillStyle=color;c.beginPath();c.moveTo(-14,8);c.bezierCurveTo(-23,-11,3,-18,16,-12);c.bezierCurveTo(15,7,-1,18,-14,8);c.fill();line(c,[[-15,10],[11,-9]],'#f8edb349',1.8);c.restore()}
+ function bush(c,x,y,s=1,color='#5f8a50'){for(let i=0;i<5;i++)oval(c,x+(i-2)*15*s,y-Math.cos((i-2)*.65)*10*s,24*s,23*s,i%2?color:'#75a357');leaf(c,x-6*s,y-16*s,s*.5,'#a0c577',-.2)}
+ function forestBackground(c,cam,t){
+  const grad=c.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#cce7b3');grad.addColorStop(.62,'#e8edbf');grad.addColorStop(1,'#9fb87e');c.fillStyle=grad;c.fillRect(0,0,W,H);
+  circle(c,468,45,64,'#f7edb58c');circle(c,468,45,38,'#fff2b6a1');
+  for(let i=-2;i<12;i++){const x=i*98-(cam*.27%98);line(c,[[x,350],[x+15,0]],'#a2bd88',18);oval(c,x+6,15,61,50,'#a7c88a');oval(c,x+27,63,38,38,'#a9c8908c');}
+  for(let i=-1;i<10;i++){const x=i*146-(cam*.52%146);line(c,[[x,350],[x-13,0]],'#7fa56e95',12);oval(c,x-16,6,62,40,'#82ad72');oval(c,x-14,125,32,23,'#98bd808c')}
+  for(let i=0;i<6;i++)circle(c,(i*106+30+Math.sin(t*.8+i)*12)%W,105+i*28,2.3,'#fff9d899');
+ }
+ function sloth(c,s){
+  c.save();c.translate(s.x,s.y);c.scale(-s.dir,1);
+  const swim=s.stage===3,ground=s.stage===2&&Math.abs(s.y-278)<9,climb=s.climbing;
+  if(s.invul>0&&Math.floor(s.invul*10)%2===0)c.globalAlpha=.42;
+  if(s.hidden)c.globalAlpha=.43;
+  const bob=s.moving?Math.sin(s.t*11)*3:Math.sin(s.t*2.5)*1.2;
+  c.translate(0,bob);if(climb)c.rotate(-.55);if(swim)c.rotate(-.12);
+  oval(c,0,18,26,6,'#31533331');
+  if(ground||swim){line(c,[[-11,9],[-21,17],[-29,12]],'#806a59',9);line(c,[[14,7],[21,18],[28,11]],'#806a59',8)}
+  else{
+    const shift=s.moving?Math.sin(s.t*9)*5:0;
+    line(c,[[-14,4],[-20,-12],[-18,-29+shift]],'#8a7662',12);
+    line(c,[[14,1],[24,-15],[21,-29-shift]],'#8a7662',12);
+    line(c,[[-21,-31+shift],[-21,-35+shift]],'#f1e1c0',2);
+    line(c,[[-16,-31+shift],[-16,-35+shift]],'#f1e1c0',2);
+    line(c,[[19,-31-shift],[19,-35-shift]],'#f1e1c0',2);
+    line(c,[[24,-31-shift],[24,-35-shift]],'#f1e1c0',2);
+  }
+  oval(c,3,6,29,19,'#9e8a73',-.1);oval(c,11,14,17,8,'#b4a188',-.24);
+  circle(c,-20,-1,19,'#ab967d');oval(c,-21,-1,16,13,'#f2e5c8');
+  oval(c,-28,-3,6.5,5,'#776454',-.2);oval(c,-14,-3,6.5,5,'#776454',.2);
+  circle(c,-27,-3,2.7,'#292d27');circle(c,-13,-3,2.7,'#292d27');oval(c,-20,3,3.8,2.8,'#504134');
+  c.strokeStyle='#665043';c.lineWidth=1.8;c.beginPath();c.arc(-20,7,5,.18,Math.PI-.18);c.stroke();
+  if(swim){for(let i=0;i<3;i++){c.strokeStyle='#e1f5e6b0';c.lineWidth=2;c.beginPath();c.ellipse(10+i*15,24,14,3,0,0,TAU);c.stroke();}}
+  if(s.hidden){rect(c,-23,22,48,13,6,'#edf5decf');circle(c,-12,28,3,'#679c58');line(c,[[-4,28],[17,28]],'#679c58',3)}
+  c.restore();
+ }
+ function token(c,l,t){
+  if(l.got)return;const y=l.y-3+Math.sin(t*3+l.x)*4;
+  circle(c,l.x,y,21,'#f9d36d42');circle(c,l.x,y,16,'#eec773');circle(c,l.x,y,13,'#fff1ad');leaf(c,l.x,y,.7,'#7fae56',-.2);
+ }
+ function flag(c,x,y,locked=false){
+  line(c,[[x,y+19],[x,y-29]],'#5e6044',4);
+  c.fillStyle=locked?'#99a78c':'#f5bf62';c.beginPath();c.moveTo(x,y-29);c.lineTo(x+30,y-19);c.lineTo(x,y-9);c.fill();
+  if(!locked){circle(c,x+10,y-19,4,'#fff7d4')}
+ }
+ function cat(c,g,t){
+  c.save();c.translate(g.x,g.y);c.scale(g.dir,1);
+  oval(c,0,18,40,7,'#35532d35');line(c,[[-22,1],[-40,-4],[-49,-13]],'#b87c35',6);
+  oval(c,0,-3,30,16,'#d7a34f');circle(c,26,-13,15,'#d7a34f');circle(c,18,-23,6,'#ad7638');circle(c,32,-23,6,'#ad7638');
+  oval(c,33,-7,10,6,'#f4e1ab');circle(c,32,-15,2.6,'#413729');circle(c,40,-8,2.7,'#4d3d2a');
+  for(let i=0;i<8;i++){circle(c,-22+(i%4)*13,-12+Math.floor(i/4)*12,3.3,'#6e4f32')}
+  const k=Math.sin(t*8)*5;line(c,[[-19,5],[-21+k,16]],'#a7773a',7);line(c,[[16,5],[16-k,16]],'#b27d40',7);
+  c.restore();
+ }
+ function drawForest(c,s,cam){
+  const d=Stage[s.stage];forestBackground(c,cam,s.t);c.save();c.translate(-cam,0);
+  rect(c,0,313,d.width,37,0,'#7ea05e');for(let x=0;x<d.width;x+=82)bush(c,x,326,.75,'#739850');
+  for(const x of d.trunks){
+    // Visually marked ridged trunks are climbable.
+    rect(c,x-19,-30,38,347,11,'#76593f');rect(c,x-15,-30,28,347,10,'#ad865f');
+    for(let y=2;y<H;y+=45){line(c,[[x-10,y],[x-3,y+10],[x+4,y]],'#99734d',2.5)}
+    for(let i=0;i<3;i++)oval(c,x+(i-1)*22,6,36,23,i%2?'#709a58':'#82aa65');
+  }
+  for(const y of d.rows){
+   if(s.stage===2&&y===278)continue;
+   rect(c,25,y-32,d.width-48,15,9,'#785b3f');rect(c,25,y-34,d.width-48,8,7,'#a9845a');
+   for(let x=75;x<d.width;x+=126){leaf(c,x,y-43,.8,'#6c9c55',-.2);leaf(c,x+18,y-45,.7,'#88ad65',.4);}
+  }
+  if(s.stage===2){
+    rect(c,0,296,d.width,54,0,'#93ad6b');rect(c,0,312,d.width,38,0,'#6e9656');
+    for(const x of d.bushes)bush(c,x,282,1.1,'#6c9555');
+    const x=d.toilet[0];oval(c,x,295,29,9,'#cfb58a');
+    if(s.pooped){circle(c,x-5,292,5,'#76533d');circle(c,x+4,292,6,'#805a3d');oval(c,x,287,7,5,'#8c6244')}
+    else{circle(c,x,255,15,'#f9d67e');oval(c,x,259,8,5,'#8a5f40');circle(c,x,253,5,'#8a5f40');}
+    if(s.pooped)for(const tx of d.trunks)flag(c,tx+40,82);
+    cat(c,SlothAction.guard(s),s.t);
+  }else{
+    for(const l of s.leaves)token(c,l,s.t);
+    for(const g of SlothAction.gusts(s)){
+      c.save();c.translate(g.x,g.y);
+      circle(c,0,0,g.r,'#f3f8e3a6');for(let i=0;i<3;i++){let yy=-10+i*9;line(c,[[-19,yy],[-6,yy+3],[7,yy-2],[17,yy]],'#749a9a',2.7)}c.restore();
+    }
+    flag(c,d.goal[0],d.goal[1],SlothAction.leafCount(s)<s.leaves.length);
+  }
+  sloth(c,s);
+  // Lower foliage deliberately stays behind the character.
+  c.restore();
+ }
+ function drawRiver(c,s,cam){
+  const d=Stage[3],grad=c.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#89c0ba');grad.addColorStop(.5,'#b8dad0');grad.addColorStop(1,'#78afa6');c.fillStyle=grad;c.fillRect(0,0,W,H);
+  c.save();c.translate(-cam,0);
+  for(let y=15;y<H;y+=29){for(let x=0;x<d.width;x+=61){
+    const shift=(s.t*18+y*.3)%40;c.strokeStyle=y%2?'#eef8e979':'#519e9c52';c.lineWidth=2;c.beginPath();c.moveTo(x-shift,y);c.quadraticCurveTo(x+10-shift,y-6,x+24-shift,y);c.stroke();
+  }}
+  rect(c,-50,0,168,H,27,'#a4be76');rect(c,1058,0,140,H,26,'#9ebd77');
+  for(let y=10;y<H;y+=65){bush(c,45,y,.9,'#6b9956');bush(c,1133,y,.8,'#6b9956')}
+  for(const l of s.leaves)token(c,l,s.t);
+  for(const log of SlothAction.logs(s)){
+   rect(c,log.x-log.w/2-4,log.y-14,log.w+8,31,15,'#477b7d44');rect(c,log.x-log.w/2,log.y-12,log.w,24,12,'#9f7750');
+   oval(c,log.x-log.w/2+6,log.y,8,11,'#c9a576');line(c,[[log.x-log.w/2+16,log.y-5],[log.x+log.w/2-8,log.y-5]],'#775940',2.5);line(c,[[log.x-log.w/2+19,log.y+5],[log.x+log.w/2-12,log.y+5]],'#775940',2);
+  }
+  flag(c,1100,178);sloth(c,s);c.restore();
+ }
+ function draw(c,s){
+   c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+   const cam=clamp(s.x-W*.43,0,Stage[s.stage].width-W);
+   if(s.stage===3)drawRiver(c,s,cam);else drawForest(c,s,cam);
+   // Small route progress bar on the scene.
+   rect(c,14,12,132,10,5,'#27443348');rect(c,14,12,Math.max(8,132*(s.x/Stage[s.stage].width)),10,5,'#f5c875');
+ }
+ return {draw};
+})();
+
+// Pointer/keyboard controls, level unlocks, audio cues and pause/resume.
+(()=>{
+ const g=SlothAction, el=id=>document.getElementById(id), key='ikimono-action-v1', soundKey='ikimono-action-sound-v1';
+ const canvas=el('action-canvas'), c=canvas.getContext('2d');
+ if(!c){el('action-overlay-title').textContent='このゲームは このブラウザでは あそべないよ。';return}
+ canvas.width=1120;canvas.height=700;
+ const titles=['','はっぱを集めよう！','うんち大作戦','川をわたろう！'];
+ const initialTips=['','木の幹で 上下に動けるよ。5つのはっぱを集めて、旗まで行こう！','木をおりて、地面でうんち。ジャガーが近いときは、草のかげで止まろう！','丸太をよけて、川の向こうへ！'];
+ const directions=['up','left','right','down'], keyMap={ArrowUp:'up',ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',w:'up',a:'left',d:'right',s:'down'};
+ const dirBtns=[...document.querySelectorAll('[data-action-dir]')];
+ const pts=new Map(), keys=new Set(), displayed=new Map();
+ let mode='easy', state=g.make(1,mode), ui='menu', sound=false, audio=null, lastFrame=0, raf=0;
+ let records={easy:{},hard:{}};
+ try{
+  const raw=JSON.parse(localStorage.getItem(key)||'{}');
+  for(const m of ['easy','hard'])for(const n of [1,2,3]){
+    const r=raw[m]?.[n];if(r&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=3&&Number.isFinite(r.time)&&r.time>=0)records[m][n]={stars:r.stars,time:r.time};
+  }
+  sound=localStorage.getItem(soundKey)==='1';
+ }catch(e){}
+ const show=(id,on)=>el(id).classList.toggle('hidden',!on);
+ function txt(id,value){value=String(value);if(displayed.get(id)!==value){el(id).textContent=value;displayed.set(id,value)}}
+ function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+ function star(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+ function unlocked(n){return n===1||!!records[mode][n-1]}
+ function playTone(name){
+   if(!sound)return;
+   try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!audio)audio=new AC();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+    const a=audio.currentTime, tone=audio.createOscillator(),v=audio.createGain();
+    tone.type='sine';tone.frequency.setValueAtTime({leaf:620,hit:180,poo:430,win:800,fail:250}[name]||430,a);
+    v.gain.setValueAtTime(.075,a);v.gain.exponentialRampToValueAtTime(.001,a+.16);
+    tone.connect(v);v.connect(audio.destination);tone.start(a);tone.stop(a+.18)
+   }catch(e){}
+ }
+ function resumeAudio(){if(!sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!audio)audio=new AC();if(audio.state==='suspended')audio.resume().catch(()=>{})}}catch(e){}}
+ function releaseAll(){pts.clear();keys.clear();dirBtns.forEach(b=>b.classList.remove('held'))}
+ function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ function schedule(){if(!raf&&ui==='playing')raf=requestAnimationFrame(frame)}
+ function input(){const i={};for(const d of directions)i[d]=keys.has(d)||[...pts.values()].includes(d);return i}
+ function paintInputs(){const i=input();for(const b of dirBtns)b.classList.toggle('held',!!i[b.dataset.actionDir])}
+ function refreshSelection(){
+  el('action-easy').setAttribute('aria-pressed',String(mode==='easy'));el('action-hard').setAttribute('aria-pressed',String(mode==='hard'));
+  for(let n=1;n<=3;n++){
+   const r=records[mode][n],open=unlocked(n);el('action-level-'+n).disabled=!open;
+   txt('action-level-lock-'+n,open?'▶':'🔒');
+   txt('action-level-record-'+n,r?star(r.stars)+'　ベスト '+fmt(r.time):open?'あそぶ →':'ステージ'+(n-1)+'をクリアすると あそべる');
+  }
+  const total=Object.keys(records.easy).length+Object.keys(records.hard).length, max=Math.max(Object.keys(records.easy).length,Object.keys(records.hard).length);
+  el('action-award').classList.toggle('won',max===3);
+  txt('action-award-title',max===3?'大冒険マスター':'大冒険メダル');
+  txt('action-award-detail',max===3?'おめでとう！ 3ステージ クリア！':'ステージクリア '+Math.min(max,3)+' / 3');
+ }
+ function renderHud(){
+  txt('action-stage-label','ステージ '+state.stage);txt('action-stage-name',titles[state.stage]);txt('action-hearts','♥'.repeat(state.hp)+'♡'.repeat(state.maxhp-state.hp));txt('action-time',fmt(state.t));
+  txt('action-goal-label',state.stage===1?'はっぱ':state.stage===2?'うんち':'ゴール');
+  txt('action-goal-count',state.stage===1?g.leafCount(state)+' / 5':state.stage===2?(state.pooped?'クリアへ！':'まだ'):(Math.min(100,Math.floor(state.x/g.Stage[3].goal[0]*100)))+'%');
+  txt('action-sound',sound?'🔊 おと':'🔇 おと');el('action-sound').setAttribute('aria-pressed',String(sound));
+  if(ui==='playing'){
+    const can=g.nearToilet(state);txt('action-up-label',state.stage===3?'うえへ':'のぼる');txt('action-down-label',state.stage===3?'したへ':'おりる');
+    show('action-command',state.stage===2&&!state.pooped);el('action-command').disabled=!can;el('action-command').classList.toggle('ready',can);
+    let tip=initialTips[state.stage];
+    if(state.stage===1&&g.leafCount(state)===5)tip='はっぱ5つ ゲット！ 旗をめざそう！';
+    if(state.stage===2){if(state.pooped)tip='木をのぼって、旗まで帰ろう！';else if(can)tip='ここで うんちできるよ！';else if(state.hidden)tip='草のかげに かくれているよ！';}
+    if(state.noticeTime>0&&state.notice)tip=state.notice;
+    txt('action-instruction',tip);
+    txt('action-tip',state.stage===1?'💡 木の幹の近くで ⬆⬇ をおしてね。白い風に気をつけよう。':state.stage===2?'💡 草のかげでボタンをはなすと、ジャガーに見つかりにくいよ。':'💡 ⬆⬇ で丸太をよけよう。川の流れにも注意！ はっぱで体力回復。');
+  }
+ }
+ function overlay(icon,title,desc,main,menu){
+  txt('action-overlay-icon',icon);txt('action-overlay-title',title);txt('action-overlay-text',desc);txt('action-overlay-main',main);show('action-overlay-menu',!!menu);if(menu)txt('action-overlay-menu',menu);show('action-overlay',true);
+ }
+ function toMenu(){
+  releaseAll();stopLoop();ui='menu';state=g.make(1,mode);lastFrame=0;
+  show('action-select',true);show('action-play',false);
+  overlay('🦥','いざ、大冒険へ！','3つのステージに チャレンジしよう。','ステージをえらぶ',null);
+  refreshSelection();renderHud();ActionArt.draw(c,state)
+ }
+ function startStage(n){
+  if(!unlocked(n))return;
+  releaseAll();state=g.start(g.make(n,mode));ui='playing';lastFrame=0;resumeAudio();
+  show('action-select',false);show('action-play',true);show('action-overlay',false);
+  renderHud();ActionArt.draw(c,state);schedule();
+  try{el('actiongame').scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}
+ }
+ function pause(){
+  if(ui!=='playing')return;
+  releaseAll();stopLoop();ui='paused';lastFrame=0;
+  overlay('⏸','ひとやすみ','いつでも つづきから あそべるよ。','つづける','ステージへ');
+ }
+ function resume(){
+  if(ui!=='paused')return;
+  releaseAll();ui='playing';lastFrame=0;show('action-overlay',false);resumeAudio();schedule()
+ }
+ function saveWin(){
+  const old=records[mode][state.stage];
+  records[mode][state.stage]={stars:Math.max(old?.stars||0,state.stars),time:Math.min(old?.time??Infinity,state.t)};
+  try{localStorage.setItem(key,JSON.stringify(records))}catch(e){}
+  refreshSelection()
+ }
+ function done(){
+  releaseAll();stopLoop();lastFrame=0;ui='result';
+  if(state.status==='won'){
+    saveWin();overlay(star(state.stars),'クリア！','タイム '+fmt(state.t)+(state.stage===3?'　大冒険 おめでとう！':'　つぎのステージがひらいたよ。'),state.stage<3?'つぎへ →':'もういちど','ステージへ');
+  }else overlay('🌱','ひとやすみしよう','だいじょうぶ！ もういちど チャレンジ。','もういちど','ステージへ');
+ }
+ function frame(now){
+   raf=0;if(ui==='playing'){
+     const dt=lastFrame?Math.min(.05,(now-lastFrame)/1000):0;lastFrame=now;
+     g.step(state,input(),dt);
+     for(const e of state.events.splice(0)){playTone(e)}
+     renderHud();ActionArt.draw(c,state);
+     if(state.status!=='playing')done();
+   }else{lastFrame=0}
+   schedule()
+ }
+ function setMode(m){if(ui==='menu'&&m!==mode){mode=m;toMenu()}}
+ el('action-easy').onclick=()=>setMode('easy');el('action-hard').onclick=()=>setMode('hard');
+ for(let n=1;n<=3;n++)el('action-level-'+n).onclick=()=>startStage(n);
+ el('action-overlay-main').onclick=()=>{
+  if(ui==='menu'){show('action-overlay',false);try{el('action-select').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+  else if(ui==='paused')resume();
+  else if(ui==='result')startStage(state.status==='won'&&state.stage<3?state.stage+1:state.stage);
+ };
+ el('action-overlay-menu').onclick=toMenu;el('action-menu').onclick=toMenu;el('action-pause').onclick=pause;
+ el('action-sound').onclick=()=>{sound=!sound;try{localStorage.setItem(soundKey,sound?'1':'0')}catch(e){}resumeAudio();renderHud()};
+ el('action-command').onclick=()=>{if(ui==='playing'&&g.action(state)){renderHud();ActionArt.draw(c,state)}};
+ for(const b of dirBtns){
+  const dir=b.dataset.actionDir;
+  b.addEventListener('pointerdown',e=>{
+   if(ui!=='playing')return;e.preventDefault();
+   pts.set(e.pointerId,dir);try{b.setPointerCapture(e.pointerId)}catch(err){}paintInputs();
+   // One small step even for a very short tap, with held input handled by the animation loop.
+   g.step(state,input(),.045);for(const ev of state.events.splice(0))playTone(ev);renderHud();ActionArt.draw(c,state);if(state.status!=='playing')done()
+  });
+  b.addEventListener('click',e=>{if(e.detail===0&&ui==='playing'){g.step(state,{[dir]:true},.05);renderHud();ActionArt.draw(c,state);if(state.status!=='playing')done()}});
+  const clear=e=>{pts.delete(e.pointerId);paintInputs()};b.addEventListener('pointerup',clear);b.addEventListener('pointercancel',clear);b.addEventListener('lostpointercapture',clear);
+ }
+ document.addEventListener('keydown',e=>{
+  if(ui!=='playing')return;
+  const d=keyMap[e.key];if(d){e.preventDefault();keys.add(d);paintInputs()}
+  else if(e.key===' '&&state.stage===2){e.preventDefault();if(!e.repeat)g.action(state)}
+  else if(e.key==='Escape')pause()
+ });
+ document.addEventListener('keyup',e=>{const d=keyMap[e.key];if(d){keys.delete(d);paintInputs()}});
+ window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(es=>{for(const entry of es)if(!entry.isIntersecting&&ui==='playing')pause()},{threshold:0});observer.observe(el('actiongame'))}
+ toMenu();
+})();
+
 /* Reading mode controller. The page is fully offline-compatible except external video. */
-const readings = {"探検隊": "たんけんたい", "探検": "たんけん", "漢字": "かんじ", "森": "もり", "見": "み", "生き物": "いきもの", "生": "い", "作戦": "さくせん", "中": "なか", "一日": "いちにち", "木": "き", "上": "うえ", "約": "やく", "週間": "しゅうかん", "動画": "どうが", "人": "ひと", "得": "え", "秒": "びょう", "動": "うご", "手足": "てあし", "手": "て", "足": "あし", "注目": "ちゅうもく", "映像": "えいぞう", "元": "もと", "開": "ひら", "長": "なが", "地面": "じめん", "敵": "てき", "大切": "たいせつ", "一度": "いちど", "順番": "じゅんばん", "調": "しら", "1回": "いっかい", "一回": "いっかい", "個体": "こたい", "種類": "しゅるい", "未確認": "みかくにん", "体験": "たいけん", "日曜": "にちよう", "月曜": "げつよう", "火曜": "かよう", "水曜": "すいよう", "木曜": "もくよう", "金曜": "きんよう", "土曜": "どよう", "日": "ひ", "説明用": "せつめいよう", "実際": "じっさい", "曜日": "ようび", "決": "き", "小": "ちい", "毛": "け", "虫": "むし", "藻": "も", "育": "そだ", "行動": "こうどう", "関係": "かんけい", "考": "かんが", "研究者": "けんきゅうしゃ", "本当": "ほんとう", "理由": "りゆう", "分": "わ", "思": "おも", "泳": "およ", "別": "べつ", "水": "みず", "博士": "はかせ", "全問正解": "ぜんもんせいかい", "保存": "ほぞん", "方": "かた", "参考資料": "さんこうしりょう", "参考": "さんこう", "小学": "しょうがく", "年生": "ねんせい", "向": "む", "選": "えら", "追加": "ついか", "自主学習用": "じしゅがくしゅうよう", "試作版": "しさくばん", "書籍": "しょせき", "残": "のこ", "超大変": "ちょうたいへん", "辞典": "じてん", "独自": "どくじ", "文章": "ぶんしょう", "制作": "せいさく", "主": "おも", "仲間": "なかま", "扱": "あつか", "外部": "がいぶ", "公式投稿": "こうしきとうこう", "埋": "う", "込": "こ", "広告": "こうこく", "関連動画": "かんれんどうが", "出": "で", "全編": "ぜんぺん", "再生可否": "さいせいかひ", "公開前": "こうかいまえ", "保護者": "ほごしゃ", "確認": "かくにん", "音声": "おんせい", "端末": "たんまつ", "読み上げ": "よみあげ", "読": "よ", "機能": "きのう", "使": "つか", "食事": "しょくじ", "消化": "しょうか", "共生仮説": "きょうせいかせつ", "総説": "そうせつ", "仮説": "かせつ", "限界": "げんかい", "本": "ほん", "登録": "とうろく", "個人情報": "こじんじょうほう", "入力": "にゅうりょく", "必要": "ひつよう", "押": "お", "移動": "いどう", "少": "すく", "何日": "なんにち", "1日": "いちにち", "3日": "みっか", "7日": "なのか", "挑戦": "ちょうせん", "対応": "たいおう", "年": "ねん", "1週間": "いっしゅうかん", "7日間": "なのかかん", "1日目": "いちにちめ", "2日目": "ふつかめ", "3日目": "みっかめ", "4日目": "よっかめ", "5日目": "いつかめ", "6日目": "むいかめ", "7日目": "なのかめ", "大冒険": "だいぼうけん", "大作戦": "だいさくせん", "大成功": "だいせいこう", "星": "ほし", "体力": "たいりょく", "高": "たか", "低": "ひく", "休": "やす", "食": "た", "今": "いま", "近": "ちか", "帰": "かえ", "以上": "いじょう", "特別": "とくべつ", "回数": "かいすう", "設定": "せってい", "用": "よう", "目": "め", "回": "かい", "下": "した", "止": "と", "待": "ま", "新": "あたら", "多": "おお", "最後": "さいご"};
+const readings = {"探検隊": "たんけんたい", "探検": "たんけん", "漢字": "かんじ", "森": "もり", "見": "み", "生き物": "いきもの", "生": "い", "作戦": "さくせん", "中": "なか", "一日": "いちにち", "木": "き", "上": "うえ", "約": "やく", "週間": "しゅうかん", "動画": "どうが", "人": "ひと", "得": "え", "秒": "びょう", "動": "うご", "手足": "てあし", "手": "て", "足": "あし", "注目": "ちゅうもく", "映像": "えいぞう", "元": "もと", "開": "ひら", "長": "なが", "地面": "じめん", "敵": "てき", "大切": "たいせつ", "一度": "いちど", "順番": "じゅんばん", "調": "しら", "1回": "いっかい", "一回": "いっかい", "個体": "こたい", "種類": "しゅるい", "未確認": "みかくにん", "体験": "たいけん", "日曜": "にちよう", "月曜": "げつよう", "火曜": "かよう", "水曜": "すいよう", "木曜": "もくよう", "金曜": "きんよう", "土曜": "どよう", "日": "ひ", "説明用": "せつめいよう", "実際": "じっさい", "曜日": "ようび", "決": "き", "小": "ちい", "毛": "け", "虫": "むし", "藻": "も", "育": "そだ", "行動": "こうどう", "関係": "かんけい", "考": "かんが", "研究者": "けんきゅうしゃ", "本当": "ほんとう", "理由": "りゆう", "分": "わ", "思": "おも", "泳": "およ", "別": "べつ", "水": "みず", "博士": "はかせ", "全問正解": "ぜんもんせいかい", "保存": "ほぞん", "方": "かた", "参考資料": "さんこうしりょう", "参考": "さんこう", "小学": "しょうがく", "年生": "ねんせい", "向": "む", "選": "えら", "追加": "ついか", "自主学習用": "じしゅがくしゅうよう", "試作版": "しさくばん", "書籍": "しょせき", "残": "のこ", "超大変": "ちょうたいへん", "辞典": "じてん", "独自": "どくじ", "文章": "ぶんしょう", "制作": "せいさく", "主": "おも", "仲間": "なかま", "扱": "あつか", "外部": "がいぶ", "公式投稿": "こうしきとうこう", "埋": "う", "込": "こ", "広告": "こうこく", "関連動画": "かんれんどうが", "出": "で", "全編": "ぜんぺん", "再生可否": "さいせいかひ", "公開前": "こうかいまえ", "保護者": "ほごしゃ", "確認": "かくにん", "音声": "おんせい", "端末": "たんまつ", "読み上げ": "よみあげ", "読": "よ", "機能": "きのう", "使": "つか", "食事": "しょくじ", "消化": "しょうか", "共生仮説": "きょうせいかせつ", "総説": "そうせつ", "仮説": "かせつ", "限界": "げんかい", "本": "ほん", "登録": "とうろく", "個人情報": "こじんじょうほう", "入力": "にゅうりょく", "必要": "ひつよう", "押": "お", "移動": "いどう", "少": "すく", "何日": "なんにち", "1日": "いちにち", "3日": "みっか", "7日": "なのか", "挑戦": "ちょうせん", "対応": "たいおう", "年": "ねん", "1週間": "いっしゅうかん", "7日間": "なのかかん", "1日目": "いちにちめ", "2日目": "ふつかめ", "3日目": "みっかめ", "4日目": "よっかめ", "5日目": "いつかめ", "6日目": "むいかめ", "7日目": "なのかめ", "大冒険": "だいぼうけん", "大作戦": "だいさくせん", "大成功": "だいせいこう", "星": "ほし", "体力": "たいりょく", "高": "たか", "低": "ひく", "休": "やす", "食": "た", "今": "いま", "近": "ちか", "帰": "かえ", "以上": "いじょう", "特別": "とくべつ", "回数": "かいすう", "設定": "せってい", "用": "よう", "目": "め", "回": "かい", "下": "した", "止": "と", "待": "ま", "新": "あたら", "多": "おお", "最後": "さいご", "集": "あつ", "川": "かわ", "旗": "はた", "行": "い", "幹": "みき", "上下": "じょうげ", "草": "くさ", "白": "しろ", "風": "かぜ", "注意": "ちゅうい", "気": "き", "流": "なが", "丸太": "まるた", "一時停止": "いちじていし", "矢印": "やじるし", "画面": "がめん", "回復": "かいふく", "速": "はや", "次": "つぎ", "遊": "あそ"};
 const kanjiIn = /[一-龯々]/u;
 const jpPattern = new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).join('|'),'gu');
 function decorateText(node){
